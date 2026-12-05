@@ -1,0 +1,2 @@
+const log=m=>document.getElementById('log').textContent+=m+'
+'; const wait=(name,ms)=>new Promise(res=>setTimeout(()=>{log(name+' готово');res();},ms)); document.getElementById('run').onclick=()=>{ document.getElementById('log').textContent=''; wait('Шаг 1',400).then(()=>wait('Шаг 2',400)).then(()=>wait('Шаг 3',400)).then(()=>log('Готово')).catch(e=>log('Ошибка: '+e)); };
